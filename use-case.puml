@@ -15,7 +15,6 @@ rectangle "Система бібліотеки відеоігор" {
     usecase "Керувати особистою бібліотекою" as UC4
     usecase "Додати гру до бібліотеки" as UC5
     usecase "Видалити гру з бібліотеки" as UC6
-    usecase "Знайти гру в каталозі" as UC7
     usecase "Відфільтрувати ігри за жанром" as UC8
 }
 
@@ -26,8 +25,12 @@ Visitor --> UC3
 RegisteredUser --> UC4
 RegisteredUser --> UC5
 RegisteredUser --> UC6
-UC5 ..> UC7 : <<include>>
-Visitor --> UC8
+
+UC5 -|> UC4
+UC6 -|> UC4
+
+UC5 ..> UC2 : <<include>>
 UC8 ..> UC2 : <<extend>>
+Visitor --> UC8
 
 @enduml
